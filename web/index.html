@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLink Organ Donation System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <h2>LifeLink</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#donor">Donor</a>
+            <a href="#recipient">Recipient</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+            <a href="#admin">Admin</a>
+            <a href="#hospital">Hospital</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Donate organs. Save lives.</h1>
+            <p>
+                LifeLink connects donors, recipients, administrators, and the hospital
+                through a simple digital organ donation management system.
+            </p>
+            <button onclick="goToSection('donor')">Register as Donor</button>
+            <button onclick="goToSection('recipient')" class="outline-btn">Request Organ</button>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About LifeLink</h2>
+        <p class="center-text">
+            LifeLink helps manage organ donation details in one place. Donors can
+            register their organ details, recipients can submit requests, the
+            admin can view suitable matches, and the hospital can update review
+            status after checking the case.
+        </p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Donor Support</h3>
+                <p>Stores donor details, blood group, organ type, location, and medical declaration.</p>
+            </div>
+            <div class="info-card">
+                <h3>Recipient Support</h3>
+                <p>Stores patient details, required organ, blood group, condition, and location.</p>
+            </div>
+            <div class="info-card">
+                <h3>Hospital Review</h3>
+                <p>The hospital can review matched cases and mark them as approved, rejected, or needing details.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="donor" class="form-section">
+        <h2>Donor Registration</h2>
+        <form onsubmit="saveDonor(event)">
+            <label>Full Name</label>
+            <input type="text" id="donorName" required>
+
+            <label>Age</label>
+            <input type="number" id="donorAge" min="18" required>
+
+            <label>Gender</label>
+            <select id="donorGender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Blood Group</label>
+            <select id="donorBlood">
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <label>Organ To Donate</label>
+            <select id="donorOrgan">
+                <option>Kidney</option>
+                <option>Liver</option>
+                <option>Heart</option>
+                <option>Lungs</option>
+                <option>Pancreas</option>
+                <option>Cornea</option>
+            </select>
+
+            <label>Medical Declaration</label>
+            <select id="donorMedical">
+                <option>Fit</option>
+                <option>Needs Checkup</option>
+            </select>
+
+            <label>Aadhaar / Government ID</label>
+            <input type="text" id="donorIdProof" maxlength="12" required>
+
+            <label>Phone Number</label>
+            <input type="text" id="donorPhone" maxlength="10" required>
+
+            <label>City / State</label>
+            <input type="text" id="donorLocation" required>
+
+            <button type="submit">Submit Donor Details</button>
+        </form>
+    </section>
+
+    <section id="recipient" class="form-section">
+        <h2>Recipient Registration</h2>
+        <form onsubmit="saveRecipient(event)">
+            <label>Patient Name</label>
+            <input type="text" id="recipientName" required>
+
+            <label>Age</label>
+            <input type="number" id="recipientAge" required>
+
+            <label>Gender</label>
+            <select id="recipientGender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Blood Group</label>
+            <select id="recipientBlood">
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <label>Required Organ</label>
+            <select id="recipientOrgan">
+                <option>Kidney</option>
+                <option>Liver</option>
+                <option>Heart</option>
+                <option>Lungs</option>
+                <option>Pancreas</option>
+                <option>Cornea</option>
+            </select>
+
+            <label>Condition Level</label>
+            <select id="recipientCondition">
+                <option>Critical</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+            </select>
+
+            <label>Phone Number</label>
+            <input type="text" id="recipientPhone" maxlength="10" required>
+
+            <label>City / State</label>
+            <input type="text" id="recipientLocation" required>
+
+            <button type="submit">Submit Recipient Details</button>
+        </form>
+    </section>
+
+    <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-box">
+            <h3>Who can become an organ donor?</h3>
+            <p>Any eligible person can register, but final approval depends on medical verification by the hospital.</p>
+        </div>
+        <div class="faq-box">
+            <h3>How does matching work?</h3>
+            <p>The system checks organ type, blood group, location, and medical declaration.</p>
+        </div>
+        <div class="faq-box">
+            <h3>Does the website approve surgery?</h3>
+            <p>No. This website supports record management and preliminary matching. Final approval is done by the hospital.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-card">
+            <p><b>Phone:</b> 8384841856</p>
+            <p><b>Email:</b> support@lifelink.org</p>
+            <p><b>Support Hours:</b> Monday to Saturday, 9:00 AM to 6:00 PM</p>
+        </div>
+    </section>
+
+    <section id="admin" class="login-section">
+        <h2>Admin Login</h2>
+        <div id="adminLoginBox" class="login-box">
+            <input type="text" id="adminUsername" placeholder="Admin username">
+            <input type="password" id="adminPassword" placeholder="Admin password">
+            <button onclick="adminLogin()">Login</button>
+            <p id="adminMessage"></p>
+        </div>
+
+        <div id="adminDashboard" class="dashboard hidden">
+            <div class="dashboard-title">
+                <h2>Admin Dashboard</h2>
+                <button onclick="adminLogout()" class="small-btn">Logout</button>
+            </div>
+
+            <div class="stats">
+                <div><h3 id="donorCount">0</h3><p>Donors</p></div>
+                <div><h3 id="recipientCount">0</h3><p>Recipients</p></div>
+                <div><h3 id="matchCount">0</h3><p>Matches</p></div>
+                <div><h3 id="pendingCount">0</h3><p>Pending Review</p></div>
+            </div>
+
+            <h3>Admin Notifications</h3>
+            <div id="notificationBox" class="notification-box"></div>
+
+            <h3>Donor Records</h3>
+            <input type="text" id="donorSearch" placeholder="Search donors" onkeyup="searchTable('donorSearch','donorTable')">
+            <div class="table-wrap">
+                <table id="donorTable"></table>
+            </div>
+
+            <h3>Recipient Records</h3>
+            <input type="text" id="recipientSearch" placeholder="Search recipients" onkeyup="searchTable('recipientSearch','recipientTable')">
+            <div class="table-wrap">
+                <table id="recipientTable"></table>
+            </div>
+
+            <h3>Matching Results</h3>
+            <div class="table-wrap">
+                <table id="adminMatchTable"></table>
+            </div>
+
+            <div id="caseDetailsBox" class="report-box"></div>
+            <div id="reportBox" class="report-box"></div>
+        </div>
+    </section>
+
+    <section id="hospital" class="login-section">
+        <h2>Hospital Login</h2>
+        <div id="hospitalLoginBox" class="login-box">
+            <input type="text" id="hospitalUsername" placeholder="Hospital username">
+            <input type="password" id="hospitalPassword" placeholder="Hospital password">
+            <button onclick="hospitalLogin()">Login</button>
+            <p id="hospitalMessage"></p>
+        </div>
+
+        <div id="hospitalDashboard" class="dashboard hidden">
+            <div class="dashboard-title">
+                <h2>Hospital Review Dashboard</h2>
+                <button onclick="hospitalLogout()" class="small-btn">Logout</button>
+            </div>
+            <p class="center-text">
+                Review matched cases, request documents, and update hospital status.
+            </p>
+            <div id="hospitalNotificationBox" class="notification-box"></div>
+            <div class="table-wrap">
+                <table id="hospitalTable"></table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>LifeLink Organ Donation System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
