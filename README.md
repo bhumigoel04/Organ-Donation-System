@@ -1,4 +1,4 @@
-# Life Link – Organ Donation Management System (Java version)
+# Organ Donation Management System
 
 The same pages and features as the original browser version, with a Java backend and a MySQL database.
 
