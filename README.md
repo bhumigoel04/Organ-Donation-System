@@ -1,47 +1,70 @@
-# Life Link – Organ Donation Management System (Java version)
+# Organ Donation Management System
 
-The same pages and features as the original browser version, with a Java backend and a MySQL database.
+A web-based system for managing organ donor registrations, recipient requests, compatibility matching, and hospital review. The application is built with Java, uses MySQL for data storage, and provides a browser-based interface for donors, recipients, administrators, and hospitals.
 
-## Setup (once)
+Developed as a Project Based Learning (PBL) project for the BCA (Semester V) programme, Graphic Era Hill University, Haldwani Campus.
 
-1. Start XAMPP and start **MySQL** (no password is needed on a fresh install).
-2. Open http://localhost/phpmyadmin, click `lifelink_db` (create it first if it doesn't exist), go to **Import**, and import `sql/schema.sql`. This creates the tables and the sample donors and recipients.
-3. Put `mysql-connector-j-8.4.0.jar` inside the `lib` folder.
+## Team
 
-## Run
+- Bhumi Goel (24042987)
+- Kumari Priya (240421124)
+- Astha Joshi (24042683)
 
-In Terminal, from this folder:
+## Features
 
-```
-./run.sh
-```
+- Donor and recipient registration with form validation
+- Automatic organ matching based on blood group, organ type, donor availability, and medical fitness
+- Match scoring out of 100 using blood group, organ, location, priority, and donor age
+- Administrator dashboard with statistics, notifications, and match records
+- Hospital review of matches: approve, reject, or request more details
+- Persistent data storage in MySQL through JDBC
 
-Then open:
-- Home page: http://localhost:8080
-- Admin: http://localhost:8080/admin.html (username `admin`, password `admin123`)
-- Hospital: http://localhost:8080/admin.html and use the Hospital login (username `hospital`, password `hospital123`)
+## Technology Stack
 
-Do not open `index.html` directly from the folder; the pages must be opened through http://localhost:8080.
+- Frontend: HTML, CSS, JavaScript
+- Backend: Java (built-in HTTP server)
+- Database: MySQL (via XAMPP)
+- Database connectivity: JDBC with MySQL Connector/J 8.4.0
 
-If MySQL uses a password, start the app with:
+## Project Structure
 
-```
-LIFELINK_DB_PASSWORD=yourpassword ./run.sh
-```
+- `src/`: Java source code (server, database connection, matching logic)
+- `web/`: Frontend files (HTML, CSS, JavaScript)
+- `sql/schema.sql`: Database schema and sample data
+- `lib/`: Required JDBC driver (MySQL Connector/J)
+- `run.sh`: Script to compile and start the application
 
-## How it works
+## Setup
 
-- **Browser (web/):** `index.html`, `style.css` and `script.js` show the forms and tables. `script.js` sends form data to the Java server and draws the results.
-- **Java server (src/lifelink/Main.java):** serves the pages and the `/api/` routes. It validates data, creates matches, and updates hospital reviews.
-- **Database access (src/lifelink/Db.java):** opens the MySQL connection with JDBC.
-- **Database (sql/schema.sql):** `donors`, `recipients`, `matches` and `notifications` tables.
+1. Install and start MySQL using XAMPP.
+2. Open phpMyAdmin at http://localhost/phpmyadmin.
+3. Import `sql/schema.sql`. This creates the database and sample records.
+4. Download `mysql-connector-j-8.4.0.jar` and place it in the `lib/` folder.
+5. Open a terminal in the project folder and run:
 
-## Matching rules
+   ./run.sh
 
-A donor and recipient match when blood group, organ, donor availability and medical declaration (Fit) all agree. The score is:
-- Blood group matched: 30, organ matched: 30
-- Same location: 15, different location: 5
-- Priority: Critical 15, High 10, Medium 8, Low 5
-- Donor age 45 or under: 10, over 45: 5
+6. Open a browser and go to http://localhost:8080.
 
-Score 90 or more is a Strong Match, 75 or more is a Good Match, and anything less needs review.
+## Default Login Details
+
+- Administrator: username `admin`, password `admin123`
+- Hospital: username `hospital`, password `hospital123`
+
+## Matching Rules
+
+A donor and a recipient are matched only when:
+
+- Blood groups are the same
+- Organ types are the same
+- The donor is marked as Available
+- The donor is medically Fit
+
+Each match is scored out of 100. Blood group contributes 30 points, organ type 30, location 15 (5 if different), recipient priority up to 15, and donor age up to 10.
+
+Match status is shown as Strong Match (90 and above), Good Match (75 to 89), or Needs Review (below 75).
+
+## Known Limitations
+
+- Donor consent and recipient hospital preference are not yet implemented.
+- Login credentials are fixed for demonstration and are not stored securely.
